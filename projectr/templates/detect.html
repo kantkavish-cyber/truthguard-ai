@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5 slide-in">
+                <h1 class="fw-bolder">Fake News Detector</h1>
+                <p class="text-muted">Paste the news article below and let AI analyze its credibility.</p>
+            </div>
+            
+            <div class="card shadow border-0 slide-in" style="animation-delay: 0.1s;">
+                <div class="card-body p-4">
+                    <form action="{{ url_for('predict') }}" method="POST">
+                        <div class="mb-4">
+                            <label for="news_text" class="form-label fw-bold">Article Text</label>
+                            <textarea class="form-control bg-light" id="news_text" name="news_text" rows="8" placeholder="Paste the full text of the news article here..." required></textarea>
+                            <div class="form-text text-muted mt-2"><i class="fa-solid fa-circle-info me-1"></i> For best results, paste at least 50 words.</div>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 btn-hover-scale" id="analyzeBtn">
+                                <i class="fa-solid fa-magnifying-glass me-2"></i>Analyze Now
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelector('form').addEventListener('submit', function() {
+        const btn = document.getElementById('analyzeBtn');
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Analyzing...';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}

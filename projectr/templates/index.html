@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section text-center d-flex align-items-center justify-content-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <span class="badge bg-secondary mb-3 px-3 py-2 rounded-pill floating-badge">AI-Powered Fact Checking</span>
+                <h1 class="display-3 fw-bolder mb-4 hero-title">Don't let <span class="text-gradient">Fake News</span> fool you.</h1>
+                <p class="lead mb-5 text-muted hero-subtitle">Instantly verify the credibility of news articles using state-of-the-art Machine Learning. Protect yourself from misinformation.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    {% if 'user_id' in session %}
+                    <a href="{{ url_for('detect') }}" class="btn btn-primary btn-lg rounded-pill px-5 btn-hover-scale shadow-lg">Start Detecting <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg rounded-pill px-5 btn-hover-scale shadow-lg">Get Started <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-secondary btn-lg rounded-pill px-5 btn-hover-scale">Learn More</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container features-section py-5 my-5">
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold mb-3">How it Works</h2>
+            <p class="text-muted">Three simple steps to uncover the truth.</p>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 feature-card border-0 shadow-sm p-4 text-center">
+                <div class="icon-wrapper bg-primary-light text-primary mx-auto mb-4">
+                    <i class="fa-solid fa-paste fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">1. Paste Article</h4>
+                <p class="text-muted">Copy and paste any news article text that you want to verify into our detector tool.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 feature-card border-0 shadow-sm p-4 text-center">
+                <div class="icon-wrapper bg-success-light text-success mx-auto mb-4">
+                    <i class="fa-solid fa-brain fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">2. AI Analysis</h4>
+                <p class="text-muted">Our trained Natural Language Processing model analyzes the text for linguistic patterns of fake news.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 feature-card border-0 shadow-sm p-4 text-center">
+                <div class="icon-wrapper bg-info-light text-info mx-auto mb-4">
+                    <i class="fa-solid fa-chart-pie fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">3. View Results</h4>
+                <p class="text-muted">Get an instant credibility score, prediction, and a concise summary of the article.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

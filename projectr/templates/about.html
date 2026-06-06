@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5 slide-in">
+                <h1 class="fw-bolder">About TruthGuard</h1>
+                <p class="lead text-muted">A project dedicated to fighting misinformation.</p>
+            </div>
+            
+            <div class="card shadow-sm border-0 mb-4 slide-in" style="animation-delay: 0.1s;">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="mb-4 fw-bold">About the Project</h2>
+                    <p class="lead text-muted mb-4">The "Fake News Detector for Students" is built to help users quickly and accurately verify the credibility of online news articles using advanced Artificial Intelligence.</p>
+                    
+                    <h4 class="fw-bold mt-5 mb-3"><i class="fa-solid fa-server text-primary me-2"></i>How it Works</h4>
+                    <p>We trained multiple models including Logistic Regression, Naive Bayes, and Random Forest on the Kaggle Fake and Real News dataset. The system preprocesses text by removing stop words, stemming, and tokenizing, then uses TF-IDF vectorization to convert text into numbers that the machine learning models can understand.</p>
+                    
+                    <h4 class="fw-bold mt-5 mb-3"><i class="fa-solid fa-layer-group text-primary me-2"></i>Technology Stack</h4>
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded text-dark border">
+                                <h6 class="fw-bold mb-2">Frontend</h6>
+                                <p class="mb-0 small text-muted">HTML5, CSS3, JavaScript, Bootstrap 5</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded text-dark border">
+                                <h6 class="fw-bold mb-2">Backend</h6>
+                                <p class="mb-0 small text-muted">Python, Flask, SQLite</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-3 bg-light rounded text-dark border">
+                                <h6 class="fw-bold mb-2">Machine Learning</h6>
+                                <p class="mb-0 small text-muted">Scikit-Learn, Pandas, Numpy, NLTK</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
